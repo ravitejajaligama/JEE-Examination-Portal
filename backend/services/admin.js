@@ -352,22 +352,29 @@ var getDashboardCount = (req,res,next) => {
 
 }
 
+// Creates the first admin from ADMIN_USERNAME and ADMIN_PASSWORD.
+// Admin login accepts passwords of up to 20 characters.
 var addAdminIfNotFound = () => {
-  adminModel.findOne({'username':'sysadmin'}).then((admin)=>{
+  const username = process.env.ADMIN_USERNAME || 'sysadmin';
+  const password = process.env.ADMIN_PASSWORD;
+
+  return adminModel.findOne({'username':username}).then((admin)=>{
     if(admin) {
       console.log("Admin user found");
-    } else {
-      hashPassword("systemadmin").then((hash)=>{
-        var tempAdmin = new adminModel({
-          username : "sysadmin",
-          password : hash
-        })
-        tempAdmin.save().then(()=>{
-          console.log("Admin added successfully !!");
-        });
-      })
+      return;
     }
-  })
+    if(!password || password.length < 8 || password.length > 20) {
+      console.warn("No admin created. Set ADMIN_PASSWORD (8 to 20 characters) and restart.");
+      return;
+    }
+    return hashPassword(password)
+      .then((hash)=> new adminModel({ username : username, password : hash }).save())
+      .then(()=>{
+        console.log("Admin added successfully !!");
+      });
+  }).catch((err)=>{
+    console.log("Error creating admin user",err);
+  });
 }
 
 
