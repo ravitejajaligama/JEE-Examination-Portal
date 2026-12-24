@@ -1,138 +1,98 @@
+# JEE Examination Portal
 
-# Online Exam Portal For JEE
-The Online Exam Portal is a web-based platform designed to facilitate online examinations for students and teachers. It provides a seamless interface for teachers to create tests, manage questions, and evaluate student performance. Students can register, take exams, and review their results efficiently.
+A web platform for running online JEE mock tests. Teachers build question banks and tests, students take them and review their results, and admins manage teachers and subjects.
 
 ## Features
 
-Features
+**Students**
+- View and register for tests
+- Take timed tests
+- Review results with correct answers and explanations
 
-a) Student Features
-1. View test details
-2. Register for tests
-3. Take the test
-4. Check results with correct answers and explanations
+**Teachers**
+- Create and manage question banks
+- Create and manage tests
+- View tests and results
 
-b) Teacher Features
-1. Create, update, and manage question banks
-2. Create and manage tests
-3. View the list of tests and results
+**Admins**
+- Create and manage teacher accounts
+- Create and manage subjects
+- See an overview of the platform
 
-c) Admin Features
+## Tech stack
 
-1. Create and manage teacher users
-2. Create and manage subjects
-3. Oversee and manage the entire platform
+| Part | Technology |
+|---|---|
+| Frontends | React, Redux, React Router, Material UI |
+| Backend | Node.js, Express |
+| Database | MongoDB with Mongoose |
+| Authentication | Passport, JWT, bcrypt |
 
-## Tech Stack
-Frontend
+## Project structure
 
-1) React.js – UI development
-
-2) Material-UI – Component styling
-
-3) Redux – State management
-
-4) React Router – Navigation
-
-Backend
-
-1) Node.js & Express.js – API development
-
-2) MongoDB – Database
-
-3) JWT Authentication – Secure login system
-## Environment Setup 
-
-To Run my project  :
-
-1. Clone the Repository
-Download and install Node.js from the official website:
-https://nodejs.org/
-
-2. Environment Variables
-To run this project, you'll need to configure the following environment variables in backend/config.json:
-
-mongodb.connectionString: Connection string for MongoDB
-jwt.secret: Secret key used for JWT token generation
-
-3. Install Dependencies
-Backend:
-```bash
-  cd backend
-  npm install
 ```
-Frontend:
-```bash
-  cd frontend
-  npm install
+backend/               REST API
+frontend/              Admin portal
+user-portal-frontend/  Teacher and student portal
 ```
-User based Frontend:
+
+## Run it locally
+
+You need Node.js 20 or later and MongoDB on port 27017.
+
+**1. Start the backend:**
+
 ```bash
-  cd user-portal-frontend
-  npm install
+cd backend
+npm install
+cp .env.example .env
 ```
-4. Run MongoDB
-Make sure your MongoDB server is running. If you don't have it installed locally, you can use a cloud-based MongoDB service like MongoDB Atlas.
 
-To start MongoDB locally:
+Set these values in `.env`:
 
-bash
-Copy
-Edit
-mongod
-5. Start the Backend Server
-Now, navigate to the backend folder and run the server:
+| Variable | Purpose |
+|---|---|
+| `JWT_SECRET` | Signs login tokens. Generate one with `openssl rand -hex 32`. |
+| `ADMIN_USERNAME` | Username for the first admin. Defaults to `sysadmin`. |
+| `ADMIN_PASSWORD` | Password for the first admin, 8 to 20 characters. There is no default. |
 
-- cd online-exam-portal/backend
-- npm start
-This will start your backend API server, and it should be accessible at http://localhost:3000 (by default).
+Then run:
 
-6. Start the Frontend (Admin Portal)
-For the admin portal, navigate to the frontend folder and run the following:
+```bash
+npm start
+```
 
-- cd online-exam-portal/frontend
-- npm start
-This will start the admin portal on http://localhost:3001 (by default).
+The API runs on <http://localhost:5000>. The admin account is created on the first start, if that username does not exist yet.
 
-7. Start the Frontend (Teacher/Student Portal)
-For the teacher/student portal, navigate to the user-portal-frontend folder and run the following:
+**2. Start the admin portal in a second terminal:**
 
-- cd online-exam-portal/user-portal-frontend
-- npm start
-This will start the teacher/student portal on http://localhost:3002 (by default).
+```bash
+cd frontend
+npm install
+npm start
+```
 
-8. Default Admin Login
-Once you start the backend for the first time, the default admin credentials are created automatically. You can log in using these default credentials:
+It opens on <http://localhost:3000>.
 
-Username: sysadmin
-Password: systemadmin
-You can modify these credentials in the addAdminIfNotFound() function located in backend/services/admin.js if needed.
+**3. Start the teacher and student portal in a third terminal:**
 
-9. Access the Application
-Now, you can access your application by visiting the following URLs in your browser:
+```bash
+cd user-portal-frontend
+npm install
+PORT=3001 npm start
+```
 
-Admin Portal: http://localhost:3001
-Teacher/Student Portal: http://localhost:3002
+It opens on <http://localhost:3001>. On Windows, run `npm start` and accept the prompt to use another port.
 
+## Upgrading an older copy
 
-
-## Current Status of my project
-The project is complete with all the necessary features.
-
-
-
-
+Earlier versions created an admin with a password published in this README. If your database was set up with one of them, delete that account from the `admins` collection, set `ADMIN_PASSWORD`, and restart the backend.
 
 ## Authors
 
 - [@ravitejajaligama](https://github.com/ravitejajaligama)
-
 - [@vunnamajay21](https://github.com/vunnamajay21)
-
 - [@Kowsalya-Devi](https://github.com/Kowsalya-Devi)
-
 - [@marupaka-koushik](https://github.com/marupaka-koushik)
-
 - [@sreemanth2909](https://github.com/sreemanth2909)
-
 - [@sonu-2912](https://github.com/sonu-2912)

@@ -8,6 +8,10 @@ const saltRounds = 10;
 
 var config = require('config');
 
+if(!config.has('jwt.secret') || !config.get('jwt.secret')) {
+  throw new Error('JWT_SECRET is not set. Copy backend/.env.example to backend/.env and set it.');
+}
+
 var userModel = require('../models/user');
 var adminModel = require('../models/admin');
 

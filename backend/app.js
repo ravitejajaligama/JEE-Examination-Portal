@@ -1,4 +1,5 @@
 
+const crypto = require('crypto');
 var createError = require('http-errors');
 var express = require('express');
 const session = require('express-session');
@@ -41,7 +42,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(logger('dev'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(session({secret:'express-session secret'}))
+app.use(session({
+    secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+    resave: false,
+    saveUninitialized: false
+}))
 
 //passport
 app.use(passport.initialize());
